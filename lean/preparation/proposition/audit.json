@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小允许值 s 为一，此时单纯形给出最大基数 d 加一，归一化后趋于一。",
+      "clause": "fixed-distance-allowance",
+      "conclusion": "所有正整数距离上限均各自有归一化极限，极限的实数值可随 s 变化。",
+      "definitions": "原刊 n 是实际点对距离种数的许可上限。Lean 用自然数参数 s 表示同一个上限。",
+      "dependencies": "固定 n 的判读来自原式极限下标只含 k，且 n 同时出现在距离上限及归一化指数。",
+      "hypotheses": "Lean 的 1 ≤ s 与题面正整数 s 相符，固定 s 后选取的函数可以依赖 s。",
+      "nonvacuity": "每个允许的 s 在任一正维空间都有单点集可供取极值，因而量词有具体的可行对象。",
+      "quantifiers": "对每个正整数 s，先取定 s，再选它在各维的最大基数函数，最后令维数 d 趋于无穷。",
+      "scope_and_credit": "本条对应 Erdős 在第 105 页记录的 Kelly 段落。段末的距离上限随维数增长的问题另有量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d 等于一时使用实直线上的通常欧氏距离。最大值条件从这一维起适用。",
+      "clause": "finite-euclidean-set",
+      "conclusion": "A.card 数的是不同点的个数，因而 sizes 所比较的确是原文所说的点数。",
+      "definitions": "EuclideanSpace ℝ (Fin d) 采用实数坐标和欧氏度量，Finset 记录有限个互异的点。",
+      "dependencies": "这里依赖有限实坐标空间的欧氏度量。固定重量向量构造使用 d 维仿射超平面与该空间的等距对应。",
+      "hypotheses": "点集只需位于 d 维空间中，允许落在较低维的仿射子空间，也允许空集与单点集。",
+      "nonvacuity": "每个 d 维空间都有零向量，其单点集给出基数为一且没有互异点对的见证。",
+      "quantifiers": "每个正整数 d 指定一个欧氏空间，在该空间的所有有限点集中比较基数。",
+      "scope_and_credit": "此空间与原刊首段的有限维几何问题一致，后段另外叙述的无限基数和 Hilbert 空间结果各有原范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集与单点集没有互异点对，距离种数为零。反之若有两个互异点，就产生至少一种正距离。",
+      "clause": "distance-count",
+      "conclusion": "符合距离上限的任意候选集的基数列入 sizes，同一个距离值出现多次仍只计一次。",
+      "definitions": "正距离由互异点产生，交换两点仍给出同一距离值。有限点对的实数值域有限，ncard 按不同值计数。",
+      "dependencies": "欧氏度量的正定性和对称性保证互异有序点对所得值与无序点对所得正距离值一致。",
+      "hypotheses": "distanceCount d A ≤ s 对应至多 s 种距离。比较使用实数距离值的集合基数。",
+      "nonvacuity": "有限点集的有序互异点对至多有 A.card 的平方个，距离值集的 ncard 是有限集合的通常基数。",
+      "quantifiers": "对每个候选有限集，距离集合由该集合中所有互异点之间的距离值组成，再与上限 s 比较。",
+      "scope_and_credit": "至多的读法来自原刊 “at most n distinct distances”。式（1）的恰好 r 种距离上界对实际 r 使用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下界构造所需的大维数阈值只用于极限。所有正维数中，实际距离数为零的点集都有至多一个点。",
+      "clause": "attained-maximum",
+      "conclusion": "候选基数可达且支配其他可达基数，所以 g(d) 唯一，对应原刊所定义的最大整数。",
+      "definitions": "sizes 以有限点集见证其基数，IsGreatest 同时编码成员关系和上界条件，因此实现最大值的点集确实存在。",
+      "dependencies": "r 为正时，用 binom(d+r,r) 控制基数，再由相邻项之比至少为一得到统一上界 binom(d+s,s)。",
+      "hypotheses": "每个维数都只纳入距离总种数至多为固定 s 的集合，包括没有正距离的有限集。",
+      "nonvacuity": "单点集给出可达基数一，式（1）的上界结合实际距离种数给出统一有限上界，故自然数基数集有最大元。",
+      "quantifiers": "每个正整数 d 都有一个自然数 g(d)，它属于可行基数集并大于或等于其中的每个元素。",
+      "scope_and_credit": "原刊使用 “the largest integer so that there are”，故可达性在原定义中已明示。二项系数上界由 Bannai、Bannai、Stanton 和 Blokhuis 的工作支撑。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在第零维对 g 的取值不参与最大性约束，单个初始项也不影响 atTop 收敛。下界从有限阈值开始即足够。",
+      "clause": "real-limit",
+      "conclusion": "冻结命题询问极限存在性。两条二项系数界的归一化极限相同，书面解还给出了极限的确切值。",
+      "definitions": "基数和维数转换成实数后相除。指数 s 保持为自然数，atTop 与 nhds L 分别给出趋于无穷和实数极限。",
+      "dependencies": "下界来自固定重量零一向量，上界由式（1）按实际距离种数推广，最后应用通常的实数夹逼定理。",
+      "hypotheses": "逐维最大基数是同一个固定 s 对应的函数。任意正维数的归一化分母都为正，故可保持不等号方向。",
+      "nonvacuity": "两界分别是 s 个 d 加常数因子的乘积除以固定阶乘。各因子除以 d 都趋于一，给出夹逼所需的共同极限。",
+      "quantifiers": "给定一个正整数 s 后，存在实数 L，使按自然数维数索引的归一化最大基数随维数趋于无穷而收敛。",
+      "scope_and_credit": "原刊命题是极限存在性，确定其值是后续二项系数估计的推论。Szöllősi 与 Östergård 的式（1）汇列这两条界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f08ca2cd76004e195d9c7ba718eadd1c18478e7100251cecf42d477053b900e",
+  "repository": "lean4human/L4H-20261215-090818-90BA-FewDistanceSetCardinalityHasNormalizedLimit",
+  "reviewer_operation": "site-review-kkr7xJbyH2WcUudrfm0Wi_RHZDZqwS2Y4AmtibPNkZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 105 页首段先定义最大整数和至多 n 种距离，再明确只令 k 趋于无穷并以 k 的 n 次幂归一化。冻结题面及 Lean 覆盖此存在性问题的全部条件。完整书面解如下。对实际有 r 种距离的集合，若 r 为零则至多一个点。若 1 ≤ r ≤ s，Bannai、Bannai 与 Stanton 的点集上界（式（1）所引）给出基数至多 binom(d+r,r)，且 binom(d+r,r) 随 r 递增，因为相邻项之比为 (d+r+1)/(r+1)。故统一上界为 binom(d+s,s)。单点集可行，非空有界的自然数基数集具有可达的最大值。对 d ≥ 2s−1，在实欧氏的 d 加一维空间取所有恰有 s 个坐标为 1 的零一向量。它们位于坐标和等于 s 的 d 维仿射超平面，两互异向量的平方距离是仅在第一个向量中取值为 1 的坐标数的两倍，因而至多 s 种正距离。得到下界 binom(d+1,s)。两界各为 s 个形如 d 加固定整数的因子的乘积除以 s 的阶乘。除以 d 的 s 次幂后，每个归一化因子趋于 1，所以夹逼给出极限恰为 s 的阶乘的倒数。 https://users.renyi.hu/~p_erdos/1975-25.pdf#page=7 https://arxiv.org/pdf/1804.06040v1#page=1",
+  "source_digest": "d47b6580f8ec2d1ba3e04c0c5479300bf05a41247d5baddec23b974fda4705a7",
+  "target_id": "proposition"
+}
