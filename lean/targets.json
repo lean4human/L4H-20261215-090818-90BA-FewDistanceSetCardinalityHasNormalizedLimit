@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-090818-90BA-FewDistanceSetCardinalityHasNormalizedLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a53cc5122d3096357bf7d190a970a4c885eb42587ab9feedae433fbce7420d4c",
+      "source": {
+        "revision": "aefd896f244e801c2dd0089b71ac94933a1cc37b",
+        "path": "README.md",
+        "sha256": "12dffb7b5d3775605d35a2a59f60fab226de80badc2e1990bb57e7d1b0ba6bf6",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 3, printed page 105, opening paragraph on Kelly’s few-distance problem, the limit sentence.",
+        "prior_credit": "L. M. Kelly raised the extremal few-distance question discussed by Erdős, who explicitly suggested the normalized limit. Bannai, Bannai and Stanton and Blokhuis supplied bounds which, together with the fixed-weight vector construction, determine the limit."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each fixed positive integer $s$, does the real limit $\\lim_{d\\to\\infty} g(s;d)/d^s$ exist?",
+          "title": "Existence of the normalized limit for maximum few-distance sets",
+          "value": "The target expresses the large-dimension limit for a fixed distance count while requiring attainment of the extremum."
+        },
+        "zh": {
+          "statement": "对每个固定正整数 $s$，实数极限 $\\lim_{d\\to\\infty} g(s;d)/d^s$ 是否存在？",
+          "title": "最大少距离点集基数的归一化极限是否存在",
+          "value": "命题固定允许的距离种数，并要求极值确能达到，以刻画维数趋于无穷时的归一化极限。"
+        }
+      }
+    }
+  }
 }
