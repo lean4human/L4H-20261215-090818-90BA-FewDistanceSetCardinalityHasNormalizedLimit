@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a53cc5122d3096357bf7d190a970a4c885eb42587ab9feedae433fbce7420d4c",
-      "source": {
-        "revision": "f0022bb372fa4b13ebdfff47a80837191376ec3a",
-        "path": "README.md",
-        "sha256": "d47b6580f8ec2d1ba3e04c0c5479300bf05a41247d5baddec23b974fda4705a7",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 3, printed page 105, opening paragraph on Kelly’s few-distance problem, the limit sentence.",
-        "prior_credit": "L. M. Kelly raised the extremal few-distance question discussed by Erdős, who explicitly suggested the normalized limit. Bannai, Bannai and Stanton and Blokhuis supplied bounds which, together with the fixed-weight vector construction, determine the limit."
-      },
       "reading": {
         "en": {
           "statement": "For each fixed positive integer $s$, does the real limit $\\lim_{d\\to\\infty} g(s;d)/d^s$ exist?",
@@ -35,7 +23,43 @@
           "title": "最大少距离点集基数的归一化极限是否存在",
           "value": "命题固定允许的距离种数，并要求极值确能达到，以刻画维数趋于无穷时的归一化极限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "s 等于一包括在内。点对互异使零距离不计数，空集和单点集有零种距离。d 等于零时可以任取 g 的值，因为正维数条件和 atTop 极限都只依赖后续维数。",
+        "correspondence": {
+          "conclusion": "每个固定 s 有一个取到各维最大基数的函数，并存在实数 L 使最大基数除以 d 的 s 次幂趋于 L。",
+          "correspondence": "IsGreatest 同时要求候选基数可达和支配所有可达基数。实数强制转换、自然指数和 atTop 分别对应实数商、固定正整数幂和维数趋于无穷。",
+          "definitions": "原刊 n、k 分别改记为 s、d。有限点集对应 Finset，互异点的欧氏距离值构成有限实数集，sizes 记录符合上限的可达基数。",
+          "hypotheses": "每个 s 都是先固定的正整数。逐个正整数维数 d 要求最大值，取极限时让 d 沿自然数趋于无穷。",
+          "reviewer": "site-review-kkr7xJbyH2WcUudrfm0Wi_RHZDZqwS2Y4AmtibPNkZM",
+          "scope": "范围止于印刷第 105 页的固定距离数极限。第 104 页的强制阈值 f、同段维数相关的对角线问法和后段无限基数叙述各有自己的量词与对象。",
+          "source_statement": "Erdős 1975 第 3 节印刷第 105 页首段定义 g(n;k)，并以 “and perhaps” 提出 k 趋于无穷时 g(n;k)/k^n 的极限存在性。 https://users.renyi.hu/~p_erdos/1975-25.pdf#page=7"
+        },
+        "dependencies": "题意依据 Erdős 1975 第 105 页。后续书面解依赖 Szöllősi 与 Östergård 第 1 节式（1）的二项系数界和实数夹逼。 https://arxiv.org/pdf/1804.06040v1#page=1",
+        "domains": "s 与 d 是正整数，点在实欧氏空间，距离和归一化极限是实数，最大基数为自然数。",
+        "evidence": {
+          "audit_sha256": "dc5563c032c6b69876022680f21cccd803a9e03759eba99b7de137927c9fd9a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f08ca2cd76004e195d9c7ba718eadd1c18478e7100251cecf42d477053b900e"
+        },
+        "nonvacuity": "每个正维数至少有一个单点集。依实际距离种数使用二项系数上界，得到非空有界的自然数基数集，故最大值可达。",
+        "preparer": "site-publication-f0022bb372fa4b13ebdfff47a80837191376ec3a",
+        "reviewer": "site-review-kkr7xJbyH2WcUudrfm0Wi_RHZDZqwS2Y4AmtibPNkZM",
+        "source_sha256": "d47b6580f8ec2d1ba3e04c0c5479300bf05a41247d5baddec23b974fda4705a7",
+        "target_digest": "a53cc5122d3096357bf7d190a970a4c885eb42587ab9feedae433fbce7420d4c"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 3, printed page 105, opening paragraph on Kelly’s few-distance problem, the limit sentence.",
+        "path": "README.md",
+        "prior_credit": "L. M. Kelly raised the extremal few-distance question discussed by Erdős, who explicitly suggested the normalized limit. Bannai, Bannai and Stanton and Blokhuis supplied bounds which, together with the fixed-weight vector construction, determine the limit.",
+        "revision": "f0022bb372fa4b13ebdfff47a80837191376ec3a",
+        "sha256": "d47b6580f8ec2d1ba3e04c0c5479300bf05a41247d5baddec23b974fda4705a7"
+      },
+      "state": "ready",
+      "target_digest": "a53cc5122d3096357bf7d190a970a4c885eb42587ab9feedae433fbce7420d4c"
     }
   }
 }
